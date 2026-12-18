@@ -154,7 +154,7 @@ struct PreferencesView: View {
                         Button(t("打开设置")) { SMAppService.openSystemSettingsLoginItems() }
                             .buttonStyle(BrandButton(.text))
                     }
-                    Toggle(t("登录时启动"), isOn: Binding(get: { studio.loginEnabled }, set: studio.changeLogin))
+                    Toggle(t("登录时启动"), isOn: Binding(get: { studio.loginEnabled }, set: { studio.changeLogin($0) }))
                         .toggleStyle(.switch).labelsHidden()
                 }
                 separator

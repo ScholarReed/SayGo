@@ -53,9 +53,9 @@ struct UpdatePanel: View {
                     }
                 }.padding(16)
                 Line()
-                setting("每天自动检查更新", selection: Binding(get: { updates.automatic }, set: updates.setAutomatic))
+                setting("每天自动检查更新", selection: Binding(get: { updates.automatic }, set: { updates.setAutomatic($0) }))
                 Line()
-                setting("自动下载并在退出时安装", selection: Binding(get: { updates.download }, set: updates.setDownload))
+                setting("自动下载并在退出时安装", selection: Binding(get: { updates.download }, set: { updates.setDownload($0) }))
                     .disabled(!updates.automatic)
             }
             Text(t("从 GitHub 发布页获取新版本，安装前会验证发布签名。"))

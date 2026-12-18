@@ -4,8 +4,7 @@ public enum RealTimeASR {
     public typealias Audio = AsyncThrowingStream<Data, any Error>
     public typealias Update = @Sendable (String) async -> Void
 
-    // 回调做成可选、不用空闭包当默认值：Xcode 26.6 的编译器在调用方生成这个默认值时会崩溃。
-    public static func transcribe(_ pcm: Data, using material: KeyMaterial, update: Update? = nil) async throws
+    public static func transcribe(_ pcm: Data, using material: KeyMaterial, update: @escaping Update = { _ in }) async throws
         -> String
     {
         guard !pcm.isEmpty, pcm.count <= 960_000, pcm.count % 2 == 0 else { throw ConnectionError.audio }
@@ -13,7 +12,7 @@ public enum RealTimeASR {
             continuation.yield(pcm)
             continuation.finish()
         }
-        return try await listen(stream, using: material, replay: true, update: update ?? { _ in })
+        return try await listen(stream, using: material, replay: true, update: update)
     }
 
     public static func listen(

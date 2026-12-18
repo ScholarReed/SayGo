@@ -44,16 +44,19 @@ struct LabView: View {
                 VStack(alignment: .leading, spacing: 20) {
                     VStack(alignment: .leading, spacing: 10) {
                         Text(t("输入内容")).font(type.button)
-                        TextField(t("输入一句话，或选择一段音频"), text: Binding(get: { lab.text }, set: lab.edit), axis: .vertical)
-                            .textFieldStyle(.plain).font(type.font(17)).lineLimit(4, reservesSpace: true)
-                            .focused($editing).disabled(lab.busy).accessibilityLabel(t("输入内容"))
-                            .padding(14).background(
-                                c.page.opacity(0.85), in: RoundedRectangle(cornerRadius: Grid.controlRadius)
-                            )
-                            .overlay {
-                                RoundedRectangle(cornerRadius: Grid.controlRadius)
-                                    .strokeBorder(editing ? c.accent.opacity(0.6) : c.edge)
-                            }
+                        // Binding 的 set 要包一层闭包：直接传方法引用会让 Xcode 26.6 的编译器崩溃。
+                        TextField(
+                            t("输入一句话，或选择一段音频"), text: Binding(get: { lab.text }, set: { lab.edit($0) }), axis: .vertical
+                        )
+                        .textFieldStyle(.plain).font(type.font(17)).lineLimit(4, reservesSpace: true)
+                        .focused($editing).disabled(lab.busy).accessibilityLabel(t("输入内容"))
+                        .padding(14).background(
+                            c.page.opacity(0.85), in: RoundedRectangle(cornerRadius: Grid.controlRadius)
+                        )
+                        .overlay {
+                            RoundedRectangle(cornerRadius: Grid.controlRadius)
+                                .strokeBorder(editing ? c.accent.opacity(0.6) : c.edge)
+                        }
                         HStack(spacing: 8) {
                             Glyph("audio-lines", size: 15).opacity(lab.source == nil ? 0 : 1)
                             Text(lab.source ?? "").lineLimit(1).truncationMode(.middle)
