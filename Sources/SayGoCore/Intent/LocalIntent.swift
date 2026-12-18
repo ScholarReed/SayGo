@@ -9,7 +9,7 @@ public enum LocalIntent {
     }
 
     private static let model: Result<Model, ConnectionError> = {
-        guard let file = Bundle.module.url(forResource: "intent", withExtension: "json", subdirectory: "Models"),
+        guard let file = CoreBundle.resources.url(forResource: "intent", withExtension: "json", subdirectory: "Models"),
             let bytes = try? Data(contentsOf: file),
             let data = try? JSONDecoder().decode(Model.self, from: bytes), data.version == 1, !data.weights.isEmpty
         else {

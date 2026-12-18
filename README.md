@@ -117,6 +117,10 @@ Sources/SayGoCLI    saygoctl 命令行
 
 发现问题或有想法，欢迎提 issue 和 PR，中文英文都行。动手前可以先看看[贡献指南](.github/CONTRIBUTING.md)和[行为准则](CODE_OF_CONDUCT.md)。安全问题请按[安全说明](.github/SECURITY.md)私下联系。每个版本改了什么写在[更新日志](CHANGELOG.md)里。
 
+## 友情链接
+
+[LINUX DO](https://linux.do/)：新的理想型社区。
+
 ## 许可
 
 [MIT](LICENSE)。文中提到的产品名称和标志归各自的所有者。

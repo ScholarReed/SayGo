@@ -28,7 +28,7 @@ enum DistributionCheck {
             // 我按目录身份核对包归属，兼容系统临时目录的符号链接。
             guard let frameworks = bundle.privateFrameworksURL, let resources = bundle.resourceURL,
                 isChild(Bundle(for: SPUUpdater.self).bundleURL, of: frameworks),
-                isChild(Bundle.module.bundleURL, of: resources)
+                isChild(PackageBundle.resources.bundleURL, of: resources)
             else {
                 print("The package must load its own frameworks and resources")
                 return 1
@@ -37,10 +37,11 @@ enum DistributionCheck {
             guard
                 art.allSatisfy({ name in
                     ["", "@2x", "@3x"].allSatisfy { suffix in
-                        Bundle.module.url(forResource: name + suffix, withExtension: "webp", subdirectory: "Brand") != nil
+                        PackageBundle.resources.url(forResource: name + suffix, withExtension: "webp", subdirectory: "Brand")
+                            != nil
                     }
                 }),
-                Bundle.module.url(forResource: "NOTICES", withExtension: "txt", subdirectory: "Licenses") != nil
+                PackageBundle.resources.url(forResource: "NOTICES", withExtension: "txt", subdirectory: "Licenses") != nil
             else {
                 print("Artwork or license missing")
                 return 1

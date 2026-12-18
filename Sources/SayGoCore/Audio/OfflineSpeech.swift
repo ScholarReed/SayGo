@@ -30,7 +30,7 @@ public struct SpeechPack: Sendable, Hashable, Identifiable {
     private static let directory = URL.applicationSupportDirectory.appending(
         path: "SayGo/Models", directoryHint: .isDirectory)
     private var location: URL? {
-        if included { return Bundle.module.url(forResource: filename, withExtension: nil, subdirectory: "Models") }
+        if included { return CoreBundle.resources.url(forResource: filename, withExtension: nil, subdirectory: "Models") }
         return Self.directory.appending(path: filename)
     }
     public var present: Bool {

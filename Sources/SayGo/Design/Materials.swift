@@ -7,7 +7,7 @@ enum ArtworkStore {
     static func image(_ name: String, ext: String) -> NSImage? {
         let key = (name + "." + ext) as NSString
         if let ready = cache.object(forKey: key) { return ready }
-        guard let url = Bundle.module.url(forResource: name, withExtension: ext, subdirectory: "Brand"),
+        guard let url = PackageBundle.resources.url(forResource: name, withExtension: ext, subdirectory: "Brand"),
             let image = NSImage(contentsOf: url)
         else { return nil }
         cache.setObject(image, forKey: key)

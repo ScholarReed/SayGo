@@ -108,6 +108,10 @@ Local builds are signed ad hoc, so macOS may ask for permissions again after eve
 
 Issues and pull requests are welcome, in English or Chinese. Have a look at [Contributing](.github/CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md) first. Please report security problems privately as described in the [security policy](.github/SECURITY.md). Changes for each version are in the [changelog](CHANGELOG.md).
 
+## Friends
+
+[LINUX DO](https://linux.do/), a community for developers and tinkerers.
+
 ## License
 
 [MIT](LICENSE). Product names and logos belong to their owners.
