@@ -106,9 +106,11 @@ final class LiveTests: XCTestCase {
         let renderer = ImageRenderer(content: note)
         renderer.scale = 2
         let text = ScreenFeed.recognize(try XCTUnwrap(renderer.cgImage)).map(\.text).joined(separator: "\n")
-        XCTAssertTrue(text.contains("分辨率"), text)
-        XCTAssertTrue(text.contains("1117"), text)
-        XCTAssertTrue(text.contains("64"), text)
+        // 不同系统版本的识别模型会认错个别汉字，这里只核对数字和分行。
+        let lines = text.split(separator: "\n")
+        XCTAssertGreaterThanOrEqual(lines.count, 2, text)
+        XCTAssertTrue(lines.contains { $0.contains("1728") && $0.contains("1117") }, text)
+        XCTAssertTrue(lines.contains { $0.contains("64") && !$0.contains("1117") }, text)
     }
 
     func testEndingFollowsReportedState() {
