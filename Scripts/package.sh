@@ -34,7 +34,22 @@ for program in "${contents}/MacOS/SayGo" "${contents}/Helpers/saygoctl"; do
     done < <(otool -l "${program}" | awk '/cmd LC_RPATH/ {getline; getline; sub(/^ *path /,""); sub(/ [(]offset [0-9]+[)]$/,""); print}')
 done
 for bundle in SayGo_SayGo SayGo_SayGoCore; do
-    ditto "${bin}/${bundle}.bundle" "${contents}/Resources/${bundle}.bundle"
+    dest="${contents}/Resources/${bundle}.bundle"
+    ditto "${bin}/${bundle}.bundle" "${dest}"
+    # 部分 Xcode 版本生成的是扁平资源包，codesign 不认，这里补成标准结构。
+    if [[ ! -d "${dest}/Contents" ]]; then
+        mv "${dest}" "${dest}.flat"
+        mkdir -p "${dest}/Contents"
+        mv "${dest}.flat" "${dest}/Contents/Resources"
+    fi
+    if [[ ! -f "${dest}/Contents/Info.plist" ]]; then
+        info="${dest}/Contents/Info.plist"
+        plutil -create xml1 "${info}"
+        plutil -insert CFBundleIdentifier -string "com.saygo.mac.resources.${bundle//_/-}" "${info}"
+        plutil -insert CFBundleName -string "${bundle}" "${info}"
+        plutil -insert CFBundlePackageType -string BNDL "${info}"
+        plutil -insert CFBundleInfoDictionaryVersion -string 6.0 "${info}"
+    fi
 done
 for framework in Sparkle whisper; do
     ditto "${bin}/${framework}.framework" "${contents}/Frameworks/${framework}.framework"
