@@ -1,0 +1,29 @@
+name: macOS
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check formatting
+        run: swift format lint --strict -r Sources Tests Package.swift
+      - name: Verify and prepare models
+        run: zsh Scripts/bootstrap.sh
+      - name: Build and test
+        run: |
+          swift build
+          SAYGO_CLI="$(swift build --show-bin-path)/saygoctl" swift test
+      - name: Check app bundle and signed update handling
+        run: |
+          zsh Scripts/package.sh
+          python3 Scripts/check-mcp.py dist/SayGo.app/Contents/Helpers/saygoctl --offline
+          python3 Scripts/check-mcp.py dist/SayGo.app/Contents/Helpers/saygoctl --modern --offline
+          swift Scripts/check-update.swift dist/SayGo.app

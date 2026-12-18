@@ -1,0 +1,24 @@
+version: 1
+output: ../../.artifacts/sky-v2
+sources:
+  morning: Morning.png
+  dusk: Dusk.png
+defaults:
+  convert_srgb: true
+  optimize: true
+  upscale: forbid
+jobs:
+  - name: morning
+    source: morning
+    output: Brand
+    targets:
+      - {file: "morning.webp", width: 495, height: 352, fit: cover, alpha: forbid, quality: 95, background: "#FFFCF3"}
+      - {file: "morning@2x.webp", width: 990, height: 704, fit: cover, alpha: forbid, quality: 95, background: "#FFFCF3"}
+      - {file: "morning@3x.webp", width: 1485, height: 1056, fit: cover, alpha: forbid, quality: 95, background: "#FFFCF3"}
+  - name: dusk
+    source: dusk
+    output: Brand
+    targets:
+      - {file: "dusk.webp", width: 495, height: 352, fit: cover, alpha: forbid, quality: 95, background: "#FFFCF3"}
+      - {file: "dusk@2x.webp", width: 990, height: 704, fit: cover, alpha: forbid, quality: 95, background: "#FFFCF3"}
+      - {file: "dusk@3x.webp", width: 1485, height: 1056, fit: cover, alpha: forbid, quality: 95, background: "#FFFCF3"}

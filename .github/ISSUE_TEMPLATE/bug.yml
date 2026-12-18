@@ -1,0 +1,35 @@
+name: 问题反馈 / Bug report
+description: 有功能没有按预期工作 / Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请去掉密钥、真实录音和私人内容。安全问题请改用 Security 页私下报告。
+        Remove keys, real recordings and private content. Report security issues privately in the Security tab.
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么 / What happened
+      description: 写出操作步骤、预期结果和实际结果 / Steps, expected result and actual result
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SayGo 版本 / Version
+      description: 在“偏好设置 → 关于与更新”查看 / See Settings → About
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: macOS 版本和机型 / macOS version and Mac model
+    validations:
+      required: true
+  - type: textarea
+    id: receipt
+    attributes:
+      label: 任务回执 / Task receipt
+      description: 在任务详情点“复制回执”，粘贴前请检查并删除私人内容 / Use Copy receipt in the task details and remove private content
+      render: json

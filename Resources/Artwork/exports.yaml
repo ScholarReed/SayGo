@@ -1,0 +1,29 @@
+version: 1
+output: ../../.artifacts/brand-v2
+sources:
+  logo: Goldwing.png
+  hero: Courier.png
+defaults:
+  convert_srgb: true
+  optimize: true
+  upscale: forbid
+jobs:
+  - name: macos
+    source: logo
+    preset: macos-app-icon
+    output: desktop
+    options: {padding: "6%"}
+  - name: logo
+    source: logo
+    output: Brand
+    targets:
+      - {file: "goldwing.webp", width: 64, height: 64, fit: contain, alpha: require, quality: 94, background: transparent}
+      - {file: "goldwing@2x.webp", width: 128, height: 128, fit: contain, alpha: require, quality: 94, background: transparent}
+      - {file: "goldwing@3x.webp", width: 192, height: 192, fit: contain, alpha: require, quality: 94, background: transparent}
+  - name: courier
+    source: hero
+    output: Brand
+    targets:
+      - {file: "courier.webp", width: 510, height: 340, fit: contain, alpha: require, quality: 94, background: transparent}
+      - {file: "courier@2x.webp", width: 1020, height: 680, fit: contain, alpha: require, quality: 94, background: transparent}
+      - {file: "courier@3x.webp", width: 1530, height: 1020, fit: contain, alpha: require, quality: 94, background: transparent}

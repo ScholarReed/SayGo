@@ -1,0 +1,14 @@
+name: 功能建议 / Feature request
+description: 说说你想完成的事 / Tell us what you want to get done
+labels: [enhancement]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: 想完成什么 / What do you want to get done?
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: 现在怎么做，卡在哪里 / How do you do it today, and what gets in the way?
